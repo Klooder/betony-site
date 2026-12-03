@@ -38,55 +38,141 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="home">
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <a class="brand" href="/"><img src="/img/icon.png" width="36" height="36" alt="">Betony</a>
 <nav aria-label="Main"><a href="/guides/">Guides</a><a class="button button-small" href="https://apps.apple.com/us/app/betony-symptom-tracker/id6813134795">Get the app</a></nav>
 </header>
-<main>
-<section class="hero">
-<div class="hero-text">
-<h1>A symptom diary built for flare days.</h1>
-<p class="lede">Betony is a symptom tracker for chronic illness: POTS, endometriosis, fibromyalgia, lupus, ME/CFS. A full day takes under 30 seconds to log, with big buttons and no typing.</p>
-<p class="hero-cta"><a class="button" href="https://apps.apple.com/us/app/betony-symptom-tracker/id6813134795">Download on the App Store</a><span class="small">Free on iPhone. Optional Pro upgrade.</span></p>
-</div>
-<figure class="cal" role="img" aria-label="Example month in Betony's calendar: 27 of 30 days logged, 9 flare days, 3 days left empty.">
-<p class="cal-month" aria-hidden="true">September</p>
-<div class="cal-grid" aria-hidden="true"><span class="cal-head">S</span><span class="cal-head">M</span><span class="cal-head">T</span><span class="cal-head">W</span><span class="cal-head">T</span><span class="cal-head">F</span><span class="cal-head">S</span><span class="cal-day cal-pad"></span><span class="cal-day cal-pad"></span><span class="cal-day w1 cal-flare" style="--i:1">1</span><span class="cal-day w1 cal-flare" style="--i:2">2</span><span class="cal-day w1 cal-flare" style="--i:3">3</span><span class="cal-day w2" style="--i:4">4</span><span class="cal-day w3" style="--i:5">5</span><span class="cal-day w3" style="--i:6">6</span><span class="cal-day w3" style="--i:7">7</span><span class="cal-day cal-empty" style="--i:8">8</span><span class="cal-day w4" style="--i:9">9</span><span class="cal-day w4" style="--i:10">10</span><span class="cal-day w3" style="--i:11">11</span><span class="cal-day w3" style="--i:12">12</span><span class="cal-day w2 cal-flare" style="--i:13">13</span><span class="cal-day w2 cal-flare" style="--i:14">14</span><span class="cal-day w2 cal-flare" style="--i:15">15</span><span class="cal-day w2 cal-flare" style="--i:16">16</span><span class="cal-day w3" style="--i:17">17</span><span class="cal-day w3" style="--i:18">18</span><span class="cal-day w4" style="--i:19">19</span><span class="cal-day w3" style="--i:20">20</span><span class="cal-day w3" style="--i:21">21</span><span class="cal-day cal-empty" style="--i:22">22</span><span class="cal-day cal-empty" style="--i:23">23</span><span class="cal-day w3" style="--i:24">24</span><span class="cal-day w4" style="--i:25">25</span><span class="cal-day w4" style="--i:26">26</span><span class="cal-day w4" style="--i:27">27</span><span class="cal-day w3" style="--i:28">28</span><span class="cal-day w1 cal-flare" style="--i:29">29</span><span class="cal-day w2 cal-flare" style="--i:30">30</span></div>
-<p class="cal-legend" aria-hidden="true"><span class="cal-ramp"><i class="w1"></i><i class="w2"></i><i class="w3"></i><i class="w4"></i><i class="w5"></i></span>Wellbeing 1–5 <span class="cal-flare-key"></span>Flare</p>
-<figcaption>Three days are empty. Betony leaves them empty: no streaks, no reminders about gaps.</figcaption>
-</figure>
+<main id="main">
+<section class="wrap hero">
+  <div>
+    <h1>A symptom tracker for flare days.</h1>
+    <p class="lede">Betony is an iPhone app for people with POTS, endometriosis, fibromyalgia, lupus and ME/CFS. A full day takes under 30 seconds to log, with big buttons and no typing.</p>
+    <p class="act"><a class="button" href="https://apps.apple.com/us/app/betony-symptom-tracker/id6813134795">Download on the App Store</a><span class="small">Free. No account, no sign-up.</span></p>
+  </div>
+  <figure class="phone">
+    <picture><source srcset="/img/1-today-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/img/1-today-light.jpg" width="640" height="1391" alt="Betony's Today screen: overall wellbeing from 1 to 5, a flare day toggle and a list of symptoms with severity"></picture>
+  </figure>
 </section>
 
-<section class="promises" aria-label="How Betony works">
-<div><h2>Under 30 seconds</h2><p>Tap a number for each symptom and you are done. Nothing has to be typed.</p></div>
-<div><h2>Nothing is mandatory</h2><p>Skip any field. A symptom you leave alone counts as not logged, never as zero.</p></div>
-<div><h2>Stays on your iPhone</h2><p>No account, no sign-up, no analytics. Export everything to CSV for free.</p></div>
+<section class="try" aria-labelledby="q">
+  <div class="wrap">
+    <div>
+      <h2 id="q">How is today?</h2>
+      <p class="intro">This is the first thing Betony asks. Try it here. Nothing you tap on this page is saved or sent.</p>
+      <div class="scale" role="group" aria-labelledby="q">
+        <button type="button" aria-pressed="false" data-v="1" aria-label="1, very low">1</button>
+        <button type="button" aria-pressed="false" data-v="2" aria-label="2, low">2</button>
+        <button type="button" aria-pressed="false" data-v="3" aria-label="3, okay">3</button>
+        <button type="button" aria-pressed="false" data-v="4" aria-label="4, good">4</button>
+        <button type="button" aria-pressed="false" data-v="5" aria-label="5, very good">5</button>
+      </div>
+      <div class="ends" aria-hidden="true"><span>Very low</span><span>Very good</span></div>
+      <button type="button" class="flare" aria-pressed="false">Flare day</button>
+      <p class="say" id="say" aria-live="polite">Tap a number to see what a logged day looks like.</p>
+    </div>
+    <aside class="month" aria-label="Example month">
+      <h3>December <span id="count">17 of 19 days logged</span></h3>
+      <div class="grid" id="grid" aria-hidden="true"></div>
+      <p class="small">Two days are empty and stay empty. Betony has no streaks.</p>
+    </aside>
+  </div>
 </section>
 
-<section class="shots" aria-labelledby="shots-title">
-<h2 id="shots-title"><span>Log the day, see the month, take a report to your doctor</span></h2>
-<div class="shots-row">
-<figure><picture><source srcset="/img/1-today-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/img/1-today-light.jpg" width="640" height="1391" alt="Betony&#x27;s Today screen: overall wellbeing from 1 to 5, a flare day toggle and a list of symptoms with severity" loading="lazy"></picture><figcaption>Today: wellbeing, flare day, symptoms.</figcaption></figure>
-<figure><picture><source srcset="/img/3-trends-90d-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/img/3-trends-90d-light.jpg" width="640" height="1391" alt="Betony&#x27;s Trends screen: 90 days of dizziness with each day&#x27;s real high and low" loading="lazy"></picture><figcaption>Trends: real highs and lows, never averaged away.</figcaption></figure>
-<figure><picture><source srcset="/img/4-report-preview-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/img/4-report-preview-light.jpg" width="640" height="1391" alt="Betony&#x27;s Report screen: a preview of a printable symptom report with charts per symptom" loading="lazy"></picture><figcaption>Report: a summary your doctor can read in a minute. Pro.</figcaption></figure>
-</div>
+<section class="wrap features" aria-labelledby="f-title">
+  <h2 id="f-title">Log the day, see the month, take a report to your doctor.</h2>
+
+  <div class="row">
+    <figure class="phone"><picture><source srcset="/img/2-calendar-dark.jpg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="/img/2-calendar-light.jpg" width="640" height="1391" alt="Betony's Calendar screen: a month where each logged day is coloured by wellbeing and flare days are outlined"></picture></figure>
+    <div>
+      <h3>Your month at a glance</h3>
+      <p>Each logged day takes the colour of its wellbeing score, and flare days get an outline. Missed a day? Open it and log it later.</p>
+      <p class="tag">Free</p>
+    </div>
+  </div>
+
+  <div class="row flip">
+    <figure class="phone"><picture><source srcset="/img/3-trends-90d-dark.jpg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="/img/3-trends-90d-light.jpg" width="640" height="1391" alt="Betony's Trends screen: 90 days of dizziness with each day's real high and low"></picture></figure>
+    <div>
+      <h3>Real highs and lows, never averaged away</h3>
+      <p>Charts show what you logged, day by day. Put a symptom next to sleep quality, cycle day or any other number you track.</p>
+      <p class="tag">Extended trends in Pro</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <figure class="phone"><picture><source srcset="/img/4-report-preview-dark.jpg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="/img/4-report-preview-light.jpg" width="640" height="1391" alt="Betony's Report screen: a preview of a printable symptom report with charts per symptom"></picture></figure>
+    <div>
+      <h3>A report your doctor can read in a minute</h3>
+      <p>Months of tracking on a few pages: top symptoms, flares and the medication log. No more rebuilding your history from memory in a 15-minute appointment.</p>
+      <p class="tag">Pro</p>
+    </div>
+  </div>
 </section>
 
-<section class="conditions" aria-labelledby="cond-title">
-<h2 id="cond-title">Set up for your condition</h2>
-<p>Pick a condition during setup and Betony fills in symptoms, numbers and triggers that people with it tend to track. Change any of it later.</p>
-<ul class="cond-list">
-<li><h3>POTS</h3><p>Dizziness on standing, heart rate lying and standing, salt and fluids.</p><p class="cond-links"><a href="/pots-symptom-tracker/">POTS tracker</a><a href="/what-is-pots/">What is POTS?</a></p></li>
-<li><h3>Endometriosis</h3><p>Pelvic and period pain, bleeding level, endo belly, cycle day.</p><p class="cond-links"><a href="/endometriosis-symptom-tracker/">Endometriosis tracker</a><a href="/what-is-endometriosis/">What is endometriosis?</a></p></li>
-<li><h3>Fibromyalgia</h3><p>Widespread pain, fibro fog, morning stiffness, sleep quality.</p><p class="cond-links"><a href="/fibromyalgia-symptom-tracker/">Fibromyalgia tracker</a><a href="/what-is-fibromyalgia/">What is fibromyalgia?</a></p></li>
-<li><h3>Lupus</h3><p>Joint pain, rashes, fatigue, temperature, sun exposure.</p><p class="cond-links"><a href="/lupus-flare-tracker/">Lupus tracker</a><a href="/what-is-lupus/">What is lupus?</a></p></li>
-<li><h3>ME/CFS</h3><p>PEM crashes, physical, mental and social exertion, morning energy.</p><p class="cond-links"><a href="/me-cfs-symptom-tracker/">ME/CFS tracker</a><a href="/what-is-me-cfs/">What is ME/CFS?</a></p></li>
-</ul>
+<section class="price" aria-labelledby="p-title">
+  <div class="wrap">
+    <h2 id="p-title">Tracking is free. Pro adds reports.</h2>
+    <div class="plans">
+      <div>
+        <h3>Free</h3>
+        <p class="soft">Not a trial.</p>
+        <ul><li>Daily logging: symptoms, flare days, medications, notes</li><li>Full history and calendar</li><li>Export to CSV</li></ul>
+      </div>
+      <div>
+        <h3>Betony Pro</h3>
+        <p class="soft">Monthly, yearly or a one-time purchase. Prices are shown in the App Store.</p>
+        <ul><li>Doctor reports</li><li>Extended trends</li><li>Cancel anytime; your data stays</li></ul>
+      </div>
+    </div>
+  </div>
 </section>
+
+<section class="wrap cond" aria-labelledby="c-title">
+  <h2 id="c-title">Set up for your condition</h2>
+  <p>Pick a condition during setup and Betony fills in the symptoms and numbers people with it tend to track. Change any of it later.</p>
+  <ul class="cond-list">
+    <li><strong>POTS</strong><span>Dizziness on standing, heart rate lying and standing, salt and fluids.</span><span class="links"><a href="/pots-symptom-tracker/">POTS tracker</a><a href="/what-is-pots/">What is POTS?</a></span></li>
+    <li><strong>Endometriosis</strong><span>Pelvic and period pain, bleeding level, endo belly, cycle day.</span><span class="links"><a href="/endometriosis-symptom-tracker/">Endometriosis tracker</a><a href="/what-is-endometriosis/">What is endometriosis?</a></span></li>
+    <li><strong>Fibromyalgia</strong><span>Widespread pain, fibro fog, morning stiffness, sleep quality.</span><span class="links"><a href="/fibromyalgia-symptom-tracker/">Fibromyalgia tracker</a><a href="/what-is-fibromyalgia/">What is fibromyalgia?</a></span></li>
+    <li><strong>Lupus</strong><span>Joint pain, rashes, fatigue, temperature, sun exposure.</span><span class="links"><a href="/lupus-flare-tracker/">Lupus tracker</a><a href="/what-is-lupus/">What is lupus?</a></span></li>
+    <li><strong>ME/CFS</strong><span>PEM crashes, physical, mental and social exertion, morning energy.</span><span class="links"><a href="/me-cfs-symptom-tracker/">ME/CFS tracker</a><a href="/what-is-me-cfs/">What is ME/CFS?</a></span></li>
+  </ul>
+  <div class="more">
+    <h3>More reading</h3>
+    <ul>
+      <li><a href="/how-is-pots-diagnosed/">How is POTS diagnosed?</a></li>
+      <li><a href="/how-is-me-cfs-diagnosed/">How is ME/CFS diagnosed?</a></li>
+      <li><a href="/me-vs-cfs/">ME vs CFS: is there a difference?</a></li>
+      <li><a href="/post-exertional-malaise/">What is post-exertional malaise?</a></li>
+      <li><a href="/lupus-flare/">What is a lupus flare?</a></li>
+      <li><a href="/is-me-cfs-a-disability/">Is ME/CFS a disability?</a></li>
+      <li><a href="/fibromyalgia-symptoms/">Fibromyalgia symptoms</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="wrap faq" aria-labelledby="q-title">
+  <h2 id="q-title">Questions</h2>
+  <details><summary>Do I need an account?</summary><p>No. There is no sign-up. Everything you log is stored on your iPhone.</p></details>
+  <details><summary>What data does Betony collect?</summary><p>None. The App Store privacy label says "Data Not Collected".</p></details>
+  <details><summary>What if I miss days?</summary><p>They stay empty. You can open any past day and log it later. There are no streaks.</p></details>
+  <details><summary>Do I have to fill in everything?</summary><p>No. Every field can be skipped. A symptom you leave alone counts as not logged, never as zero.</p></details>
+  <details><summary>Does Betony give medical advice?</summary><p>No. Betony records what you log. It is not a medical device and does not diagnose or recommend treatment.</p></details>
+  <details><summary>Which phones does it run on?</summary><p>iPhone with iOS 17 or later.</p></details>
+</section>
+
+<section class="close" aria-labelledby="e-title">
+  <div class="wrap">
+    <h2 id="e-title">Start with one tap a day.</h2>
+    <a class="button" href="https://apps.apple.com/us/app/betony-symptom-tracker/id6813134795">Download on the App Store</a>
+  </div>
+</section>
+<script src="/home.js" defer></script>
 
 </main>
 <footer class="site-footer">

@@ -50,38 +50,15 @@ CONDITIONS = [
 
 # The hero month: wellbeing 1-5 per day (None = not logged), "f" marks a flare day.
 # September 2026 starts on a Tuesday. Mirrors the app's Calendar tab.
-MONTH = "September"
-MONTH_OFFSET = 2
-DAYS = ["1f", "1f", "1f", "2", "3", "3", "3", None, "4", "4", "3", "3", "2f", "2f", "2f",
-        "2f", "3", "3", "4", "3", "3", None, None, "3", "4", "4", "4", "3", "1f", "2f"]
-
-
-def calendar() -> str:
-    cells = ['<span class="cal-head">' + d + "</span>" for d in "SMTWTFS"]
-    cells += ['<span class="cal-day cal-pad"></span>'] * MONTH_OFFSET
-    for number, value in enumerate(DAYS, start=1):
-        if value is None:
-            cells.append(f'<span class="cal-day cal-empty" style="--i:{number}">{number}</span>')
-            continue
-        flare = " cal-flare" if value.endswith("f") else ""
-        cells.append(f'<span class="cal-day w{value[0]}{flare}" style="--i:{number}">{number}</span>')
-    logged = sum(1 for d in DAYS if d)
-    flares = sum(1 for d in DAYS if d and d.endswith("f"))
-    label = (f"Example month in Betony's calendar: {logged} of {len(DAYS)} days logged, "
-             f"{flares} flare days, {len(DAYS) - logged} days left empty.")
-    legend = ('<p class="cal-legend" aria-hidden="true"><span class="cal-ramp">'
-              + "".join(f'<i class="w{i}"></i>' for i in range(1, 6))
-              + '</span>Wellbeing 1–5 <span class="cal-flare-key"></span>Flare</p>')
-    return (f'<figure class="cal" role="img" aria-label="{label}">\n'
-            f'<p class="cal-month" aria-hidden="true">{MONTH}</p>\n'
-            f'<div class="cal-grid" aria-hidden="true">{"".join(cells)}</div>\n{legend}\n'
-            '<figcaption>Three days are empty. Betony leaves them empty: no streaks, no reminders about gaps.</figcaption>\n'
-            '</figure>')
-
-
-def shot(name: str, alt: str) -> str:
-    return (f'<picture><source srcset="/img/{name}-dark.jpg" media="(prefers-color-scheme: dark)">'
-            f'<img src="/img/{name}-light.jpg" width="640" height="1391" alt="{html.escape(alt)}" loading="lazy"></picture>')
+READING = [
+    ("How is POTS diagnosed?", "how-is-pots-diagnosed/"),
+    ("How is ME/CFS diagnosed?", "how-is-me-cfs-diagnosed/"),
+    ("ME vs CFS: is there a difference?", "me-vs-cfs/"),
+    ("What is post-exertional malaise?", "post-exertional-malaise/"),
+    ("What is a lupus flare?", "lupus-flare/"),
+    ("Is ME/CFS a disability?", "is-me-cfs-a-disability/"),
+    ("Fibromyalgia symptoms", "fibromyalgia-symptoms/"),
+]
 
 
 def app_store_button(extra: str = "") -> str:
@@ -90,40 +67,126 @@ def app_store_button(extra: str = "") -> str:
 
 def home() -> str:
     rows = "\n".join(
-        f'<li><h3>{name}</h3><p>{what}</p>'
-        f'<p class="cond-links"><a href="/{guide}">{name} tracker</a><a href="/{article}">What is {name if name.isupper() or "/" in name else name.lower()}?</a></p></li>'
+        f'    <li><strong>{name}</strong><span>{what}</span><span class="links">'
+        f'<a href="/{guide}">{name} tracker</a>'
+        f'<a href="/{article}">What is {name if name.isupper() or "/" in name else name.lower()}?</a></span></li>'
         for name, guide, article, what in CONDITIONS)
-    return f"""<section class="hero">
-<div class="hero-text">
-<h1>A symptom diary built for flare days.</h1>
-<p class="lede">Betony is a symptom tracker for chronic illness: POTS, endometriosis, fibromyalgia, lupus, ME/CFS. A full day takes under 30 seconds to log, with big buttons and no typing.</p>
-<p class="hero-cta">{app_store_button()}<span class="small">Free on iPhone. Optional Pro upgrade.</span></p>
-</div>
-{calendar()}
+    reading = "\n".join(f'      <li><a href="/{path}">{title}</a></li>' for title, path in READING)
+    return f"""<section class="wrap hero">
+  <div>
+    <h1>A symptom tracker for flare days.</h1>
+    <p class="lede">Betony is an iPhone app for people with POTS, endometriosis, fibromyalgia, lupus and ME/CFS. A full day takes under 30 seconds to log, with big buttons and no typing.</p>
+    <p class="act"><a class="button" href="{APP_STORE_URL}">Download on the App Store</a><span class="small">Free. No account, no sign-up.</span></p>
+  </div>
+  <figure class="phone">
+    <picture><source srcset="/img/1-today-dark.jpg" media="(prefers-color-scheme: dark)"><img src="/img/1-today-light.jpg" width="640" height="1391" alt="Betony's Today screen: overall wellbeing from 1 to 5, a flare day toggle and a list of symptoms with severity"></picture>
+  </figure>
 </section>
 
-<section class="promises" aria-label="How Betony works">
-<div><h2>Under 30 seconds</h2><p>Tap a number for each symptom and you are done. Nothing has to be typed.</p></div>
-<div><h2>Nothing is mandatory</h2><p>Skip any field. A symptom you leave alone counts as not logged, never as zero.</p></div>
-<div><h2>Stays on your iPhone</h2><p>No account, no sign-up, no analytics. Export everything to CSV for free.</p></div>
+<section class="try" aria-labelledby="q">
+  <div class="wrap">
+    <div>
+      <h2 id="q">How is today?</h2>
+      <p class="intro">This is the first thing Betony asks. Try it here. Nothing you tap on this page is saved or sent.</p>
+      <div class="scale" role="group" aria-labelledby="q">
+        <button type="button" aria-pressed="false" data-v="1" aria-label="1, very low">1</button>
+        <button type="button" aria-pressed="false" data-v="2" aria-label="2, low">2</button>
+        <button type="button" aria-pressed="false" data-v="3" aria-label="3, okay">3</button>
+        <button type="button" aria-pressed="false" data-v="4" aria-label="4, good">4</button>
+        <button type="button" aria-pressed="false" data-v="5" aria-label="5, very good">5</button>
+      </div>
+      <div class="ends" aria-hidden="true"><span>Very low</span><span>Very good</span></div>
+      <button type="button" class="flare" aria-pressed="false">Flare day</button>
+      <p class="say" id="say" aria-live="polite">Tap a number to see what a logged day looks like.</p>
+    </div>
+    <aside class="month" aria-label="Example month">
+      <h3>December <span id="count">17 of 19 days logged</span></h3>
+      <div class="grid" id="grid" aria-hidden="true"></div>
+      <p class="small">Two days are empty and stay empty. Betony has no streaks.</p>
+    </aside>
+  </div>
 </section>
 
-<section class="shots" aria-labelledby="shots-title">
-<h2 id="shots-title"><span>Log the day, see the month, take a report to your doctor</span></h2>
-<div class="shots-row">
-<figure>{shot("1-today", "Betony's Today screen: overall wellbeing from 1 to 5, a flare day toggle and a list of symptoms with severity")}<figcaption>Today: wellbeing, flare day, symptoms.</figcaption></figure>
-<figure>{shot("3-trends-90d", "Betony's Trends screen: 90 days of dizziness with each day's real high and low")}<figcaption>Trends: real highs and lows, never averaged away.</figcaption></figure>
-<figure>{shot("4-report-preview", "Betony's Report screen: a preview of a printable symptom report with charts per symptom")}<figcaption>Report: a summary your doctor can read in a minute. Pro.</figcaption></figure>
-</div>
+<section class="wrap features" aria-labelledby="f-title">
+  <h2 id="f-title">Log the day, see the month, take a report to your doctor.</h2>
+
+  <div class="row">
+    <figure class="phone"><picture><source srcset="/img/2-calendar-dark.jpg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="/img/2-calendar-light.jpg" width="640" height="1391" alt="Betony's Calendar screen: a month where each logged day is coloured by wellbeing and flare days are outlined"></picture></figure>
+    <div>
+      <h3>Your month at a glance</h3>
+      <p>Each logged day takes the colour of its wellbeing score, and flare days get an outline. Missed a day? Open it and log it later.</p>
+      <p class="tag">Free</p>
+    </div>
+  </div>
+
+  <div class="row flip">
+    <figure class="phone"><picture><source srcset="/img/3-trends-90d-dark.jpg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="/img/3-trends-90d-light.jpg" width="640" height="1391" alt="Betony's Trends screen: 90 days of dizziness with each day's real high and low"></picture></figure>
+    <div>
+      <h3>Real highs and lows, never averaged away</h3>
+      <p>Charts show what you logged, day by day. Put a symptom next to sleep quality, cycle day or any other number you track.</p>
+      <p class="tag">Extended trends in Pro</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <figure class="phone"><picture><source srcset="/img/4-report-preview-dark.jpg" media="(prefers-color-scheme: dark)"><img loading="lazy" src="/img/4-report-preview-light.jpg" width="640" height="1391" alt="Betony's Report screen: a preview of a printable symptom report with charts per symptom"></picture></figure>
+    <div>
+      <h3>A report your doctor can read in a minute</h3>
+      <p>Months of tracking on a few pages: top symptoms, flares and the medication log. No more rebuilding your history from memory in a 15-minute appointment.</p>
+      <p class="tag">Pro</p>
+    </div>
+  </div>
 </section>
 
-<section class="conditions" aria-labelledby="cond-title">
-<h2 id="cond-title">Set up for your condition</h2>
-<p>Pick a condition during setup and Betony fills in symptoms, numbers and triggers that people with it tend to track. Change any of it later.</p>
-<ul class="cond-list">
+<section class="price" aria-labelledby="p-title">
+  <div class="wrap">
+    <h2 id="p-title">Tracking is free. Pro adds reports.</h2>
+    <div class="plans">
+      <div>
+        <h3>Free</h3>
+        <p class="soft">Not a trial.</p>
+        <ul><li>Daily logging: symptoms, flare days, medications, notes</li><li>Full history and calendar</li><li>Export to CSV</li></ul>
+      </div>
+      <div>
+        <h3>Betony Pro</h3>
+        <p class="soft">Monthly, yearly or a one-time purchase. Prices are shown in the App Store.</p>
+        <ul><li>Doctor reports</li><li>Extended trends</li><li>Cancel anytime; your data stays</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap cond" aria-labelledby="c-title">
+  <h2 id="c-title">Set up for your condition</h2>
+  <p>Pick a condition during setup and Betony fills in the symptoms and numbers people with it tend to track. Change any of it later.</p>
+  <ul class="cond-list">
 {rows}
-</ul>
+  </ul>
+  <div class="more">
+    <h3>More reading</h3>
+    <ul>
+{reading}
+    </ul>
+  </div>
 </section>
+
+<section class="wrap faq" aria-labelledby="q-title">
+  <h2 id="q-title">Questions</h2>
+  <details><summary>Do I need an account?</summary><p>No. There is no sign-up. Everything you log is stored on your iPhone.</p></details>
+  <details><summary>What data does Betony collect?</summary><p>None. The App Store privacy label says "Data Not Collected".</p></details>
+  <details><summary>What if I miss days?</summary><p>They stay empty. You can open any past day and log it later. There are no streaks.</p></details>
+  <details><summary>Do I have to fill in everything?</summary><p>No. Every field can be skipped. A symptom you leave alone counts as not logged, never as zero.</p></details>
+  <details><summary>Does Betony give medical advice?</summary><p>No. Betony records what you log. It is not a medical device and does not diagnose or recommend treatment.</p></details>
+  <details><summary>Which phones does it run on?</summary><p>iPhone with iOS 17 or later.</p></details>
+</section>
+
+<section class="close" aria-labelledby="e-title">
+  <div class="wrap">
+    <h2 id="e-title">Start with one tap a day.</h2>
+    <a class="button" href="{APP_STORE_URL}">Download on the App Store</a>
+  </div>
+</section>
+<script src="/home.js" defer></script>
 """
 
 
@@ -252,15 +315,16 @@ def page(meta: dict, markdown: str) -> str:
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body class="{'home' if is_home else 'inner'}">
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <a class="brand" href="/"><img src="/img/icon.png" width="36" height="36" alt="">Betony</a>
 <nav aria-label="Main"><a href="/guides/">Guides</a><a class="button button-small" href="{APP_STORE_URL}">Get the app</a></nav>
 </header>
-<main>
+<main id="main">
 {content}
 </main>
 <footer class="site-footer">
