@@ -32,6 +32,19 @@ PAGES = ROOT / "src" / "pages"
 SITE_NAME = "Betony"
 SITE_URL = "https://betonyapp.com/"
 APP_STORE_URL = "https://apps.apple.com/us/app/betony-symptom-tracker/id6813134795"
+# App Store Connect campaign links: Analytics > Acquisition > Campaigns shows installs per `ct`.
+# `pt` is the developer account's provider id. A campaign name is at most 30 characters.
+CAMPAIGN_PROVIDER = "129329630"
+
+
+def campaign(meta: dict) -> str:
+    """One campaign per page, so App Analytics can tell which page sent the visitor."""
+    slug = meta["path"].strip("/").replace("-symptom-tracker", "-tracker") or "home"
+    name = "site-" + slug
+    if len(name) > 30:
+        raise ValueError(f"campaign name over 30 characters: {name}")
+    # No mt=8: the App Store redirects to drop it and keeps pt and ct.
+    return f"pt={CAMPAIGN_PROVIDER}&ct={name}"
 
 NAV = [("Home", ""), ("Guides", "guides/"), ("Privacy Policy", "privacy/"), ("Support", "support/")]
 
@@ -327,7 +340,7 @@ def page(meta: dict, markdown: str, pages: list[dict]) -> str:
         f'<meta property="og:description" content="{html.escape(meta["description"])}">\n'
         f'<meta property="og:url" content="{url}">\n'
         f'<meta property="og:image" content="{SITE_URL}img/1-today-light.jpg">\n'
-        f'<meta name="apple-itunes-app" content="app-id=6813134795">\n'
+        f'<meta name="apple-itunes-app" content="app-id=6813134795, affiliate-data={html.escape(campaign(meta))}">\n'
         + structured_data(meta, url))
     robots = '<meta name="robots" content="noindex">\n' if is_404 else ""
     if is_home:
@@ -403,7 +416,9 @@ def build() -> dict[pathlib.Path, str]:
     files = {}
     for meta in pages:
         target = ROOT / "404.html" if meta["path"] == "404" else ROOT / meta["path"] / "index.html"
-        files[target] = page(meta, meta["markdown"], pages)
+        # Every App Store link on the page carries that page's campaign.
+        files[target] = page(meta, meta["markdown"], pages).replace(
+            f'href="{APP_STORE_URL}"', f'href="{APP_STORE_URL}?{html.escape(campaign(meta))}"')
     files[ROOT / "sitemap.xml"] = sitemap(pages)
     files[ROOT / "robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n"
     return files
