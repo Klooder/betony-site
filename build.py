@@ -190,6 +190,33 @@ def home() -> str:
 """
 
 
+TOPICS = [("POTS", ("pots",)), ("endometriosis", ("endometriosis",)), ("fibromyalgia", ("fibromyalgia",)),
+          ("lupus", ("lupus",)), ("ME/CFS", ("me-cfs", "me-vs-cfs", "post-exertional"))]
+
+
+def topic(path: str) -> str:
+    return next((name for name, keys in TOPICS if any(k in path for k in keys)), "")
+
+
+def related(meta: dict, pages: list[dict]) -> str:
+    """Other pages about the same condition, so no post is a dead end."""
+    name = topic(meta["path"])
+    others = [m for m in pages if m.get("kind") and m["path"] != meta["path"] and topic(m["path"]) == name]
+    if not name or not others:
+        return ""
+    rows = "\n".join(f'<li><a href="/{m["path"]}">{html.escape(m["heading"])}</a></li>'
+                     for m in sorted(others, key=lambda m: (m["kind"] != "article", m["path"])))
+    return (f'<nav class="related" aria-labelledby="related-title">\n'
+            f'<h2 id="related-title">More on {name}</h2>\n<ul>\n{rows}\n</ul>\n</nav>')
+
+
+def strip() -> str:
+    """One line about the app, placed mid-article. The full block stays at the end."""
+    return ('<aside class="strip" aria-label="About Betony">'
+            '<p>Betony is a free iPhone symptom tracker. No account, and what you log stays on your phone.</p>'
+            f'<a href="{APP_STORE_URL}">Get the app</a></aside>')
+
+
 def cta(meta: dict) -> str:
     return f"""<aside class="cta" aria-label="Get Betony">
 <img src="/img/icon.png" width="64" height="64" alt="">
@@ -271,7 +298,7 @@ def dateline(meta: dict) -> str:
     return f'<p class="small">Updated <time datetime="{day.isoformat()}">{day:%B} {day.day}, {day.year}</time></p>\n'
 
 
-def page(meta: dict, markdown: str) -> str:
+def page(meta: dict, markdown: str, pages: list[dict]) -> str:
     is_404 = meta["path"] == "404"
     is_home = meta["path"] == ""
     kind = meta.get("kind")
@@ -282,9 +309,15 @@ def page(meta: dict, markdown: str) -> str:
         content = body(markdown)
         # The date line goes right under the page heading.
         content = re.sub(r"(</h1>\n)", lambda m: m.group(1) + dateline(meta), content, count=1)
+        if kind:
+            # Back to the index above the heading, the app line before the third section.
+            content = '<p class="crumb"><a href="/guides/">Guides</a></p>\n' + content
+            parts = content.split("<h2>")
+            if len(parts) > 4:
+                content = "<h2>".join(parts[:3]) + strip() + "\n<h2>" + "<h2>".join(parts[3:])
         content = f'<article class="prose">\n{content}\n</article>'
         if kind:
-            content += "\n" + cta(meta)
+            content += "\n" + related(meta, pages) + "\n" + cta(meta)
     nav = "\n".join(f'<li><a href="/{p}">{name}</a></li>' for name, p in NAV)
     seo = "" if is_404 else (
         f'<link rel="canonical" href="{url}">\n'
@@ -318,7 +351,7 @@ def page(meta: dict, markdown: str) -> str:
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css">
 </head>
-<body class="{'home' if is_home else 'inner'}">
+<body class="{'home' if is_home else 'inner' + (' index' if meta['path'] == 'guides/' else '') + (' post' if kind else '')}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <a class="brand" href="/"><img src="/img/icon.png" width="36" height="36" alt="">Betony</a>
@@ -370,7 +403,7 @@ def build() -> dict[pathlib.Path, str]:
     files = {}
     for meta in pages:
         target = ROOT / "404.html" if meta["path"] == "404" else ROOT / meta["path"] / "index.html"
-        files[target] = page(meta, meta["markdown"])
+        files[target] = page(meta, meta["markdown"], pages)
     files[ROOT / "sitemap.xml"] = sitemap(pages)
     files[ROOT / "robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n"
     return files

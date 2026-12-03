@@ -253,6 +253,43 @@ main { overflow-wrap: break-word; }
 .cta p { margin: 0 0 0.75rem; color: var(--ink-soft); }
 .cta .cta-title { color: var(--ink); font-weight: 700; font-size: 1.25rem; margin-bottom: 0.25rem; }
 
+/* Posts: way back, lead paragraph, one app line, related pages */
+
+.crumb { margin: 0 0 1rem; font-size: 1rem; }
+.crumb a { font-weight: 600; display: inline-flex; min-height: 2.75rem; align-items: center; }
+.crumb a::before { content: "\2039"; margin-right: .4rem; }
+.post .prose h1 + .small + p { font-size: 1.3125rem; line-height: 1.5; }
+.strip {
+  margin: 2.5rem 0 0;
+  padding: 1rem 0;
+  border-top: 1px solid var(--stroke);
+  border-bottom: 1px solid var(--stroke);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+.strip p { margin: 0; color: var(--ink-soft); max-width: 27rem; }
+.strip a { font-weight: 600; white-space: nowrap; display: inline-flex; min-height: 2.75rem; align-items: center; }
+.related { max-width: var(--measure); margin: 3.5rem auto 0; border-top: 3px solid var(--ink); padding-top: 1.1rem; }
+.related h2 { font-size: 1.25rem; margin-bottom: .5rem; }
+.related ul { list-style: none; margin: 0; padding: 0; }
+.related li { border-bottom: 1px solid var(--hair); }
+.related a { font-weight: 600; display: flex; min-height: 3rem; align-items: center; padding: .4rem 0; }
+
+/* Guides: the index, condition on the left, its pages on the right */
+
+.index .prose { max-width: 52rem; display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: 2rem; }
+.index .prose h1, .index .prose > p { grid-column: 1 / -1; max-width: var(--measure); }
+.index .prose > p { color: var(--ink-soft); margin-bottom: 2.5rem; }
+.index .prose h2, .index .prose ul { margin: 0; padding: 1.25rem 0; border-top: 1px solid var(--stroke); }
+.index .prose h2 { font-size: 1.75rem; padding-top: 1.6rem; }
+.index .prose li { padding-left: 0; margin: 0; }
+.index .prose li::before { content: none; }
+.index .prose li a { font-weight: 600; display: inline-flex; min-height: 2.75rem; align-items: center; }
+
 /* Footer */
 
 .site-footer {
@@ -295,6 +332,11 @@ main { overflow-wrap: break-word; }
   main .button { width: 100%; justify-content: center; }
   .cta .button { width: auto; }
   .cta { flex-direction: column; }
+}
+@media (max-width: 640px) {
+  .index .prose { grid-template-columns: 1fr; }
+  .index .prose ul { border-top: 0; padding-top: 0; }
+  .index .prose h2 { padding-bottom: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .scale button, .grid .today { transition: none; }
