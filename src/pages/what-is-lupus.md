@@ -33,6 +33,8 @@ Lupus can be hard to diagnose because it resembles other conditions. A diagnosis
 ## Keeping a record
 A daily record shows when each flare began and how long it lasted. A [lupus flare tracker](/lupus-flare-tracker/) such as Betony logs joint pain, rashes, fatigue and temperature in under 30 seconds a day.
 
+More detail: [What is a lupus flare?](/lupus-flare/)
+
 ## Sources
 - [NIAMS (NIH): Systemic Lupus Erythematosus](https://www.niams.nih.gov/health-topics/lupus).
 - [NHS: Lupus](https://www.nhs.uk/conditions/lupus/), reviewed July 2023.

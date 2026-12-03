@@ -29,6 +29,8 @@ There is currently no cure. The NHS lists energy management, cognitive behaviour
 ## Keeping a record
 Because PEM can follow activity after a delay, the link is easier to see when exertion and crashes sit on the same timeline. An [ME/CFS symptom tracker](/me-cfs-symptom-tracker/) such as Betony logs PEM, physical, mental and social exertion, and morning energy in under 30 seconds a day.
 
+More detail: [ME vs CFS](/me-vs-cfs/), [post-exertional malaise](/post-exertional-malaise/), [how ME/CFS is diagnosed](/how-is-me-cfs-diagnosed/), [is ME/CFS a disability?](/is-me-cfs-a-disability/)
+
 ## Sources
 - [NHS: Myalgic encephalomyelitis or chronic fatigue syndrome (ME/CFS)](https://www.nhs.uk/conditions/chronic-fatigue-syndrome-cfs/), reviewed May 2024.
 - [NICE guideline NG206: ME/CFS diagnosis and management](https://www.nice.org.uk/guidance/ng206), October 2021.

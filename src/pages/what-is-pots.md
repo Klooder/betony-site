@@ -37,6 +37,8 @@ Finding the right treatment can take time. According to the NHS, a doctor may su
 ## Keeping a record
 Symptoms that shift from day to day are hard to describe from memory. A [POTS symptom tracker](/pots-symptom-tracker/) such as Betony can log dizziness, heart rate lying and standing, fluids, salt and triggers in under 30 seconds a day.
 
+More detail: [How is POTS diagnosed?](/how-is-pots-diagnosed/)
+
 ## Sources
 - [NHS: Postural tachycardia syndrome (PoTS)](https://www.nhs.uk/conditions/postural-tachycardia-syndrome/), reviewed July 2026.
 

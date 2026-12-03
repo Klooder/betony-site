@@ -32,6 +32,8 @@ According to the NHS, treatment tends to combine lifestyle changes, talking ther
 ## Keeping a record
 Symptoms that change from week to week are hard to summarise in a short appointment. A [fibromyalgia symptom tracker](/fibromyalgia-symptom-tracker/) such as Betony logs pain, fibro fog and sleep quality in under 30 seconds a day.
 
+More detail: [Fibromyalgia symptoms](/fibromyalgia-symptoms/)
+
 ## Sources
 - [NHS: Fibromyalgia](https://www.nhs.uk/conditions/fibromyalgia/), reviewed October 2022.
 
