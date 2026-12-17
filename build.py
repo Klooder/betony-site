@@ -46,7 +46,7 @@ def campaign(meta: dict) -> str:
     # No mt=8: the App Store redirects to drop it and keeps pt and ct.
     return f"pt={CAMPAIGN_PROVIDER}&ct={name}"
 
-NAV = [("Home", ""), ("Guides", "guides/"), ("Privacy Policy", "privacy/"), ("Support", "support/")]
+NAV = [("Home", ""), ("Guides", "guides/"), ("About", "about/"), ("Privacy Policy", "privacy/"), ("Support", "support/")]
 
 CONDITIONS = [
     ("POTS", "pots-symptom-tracker/", "what-is-pots/",
@@ -298,7 +298,7 @@ def structured_data(meta: dict, url: str) -> str:
             "@context": "https://schema.org", "@type": "Article",
             "headline": meta["heading"], "description": meta["description"],
             "mainEntityOfPage": url, "dateModified": meta["updated"],
-            "author": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL},
+            "author": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "about/"},
             "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL},
         })
     return ""
@@ -308,7 +308,7 @@ def dateline(meta: dict) -> str:
     if meta.get("kind") not in ("guide", "article"):
         return ""
     day = datetime.date.fromisoformat(meta["updated"])
-    return f'<p class="small">Updated <time datetime="{day.isoformat()}">{day:%B} {day.day}, {day.year}</time></p>\n'
+    return f'<p class="small">By <a href="/about/">{SITE_NAME}</a>. Updated <time datetime="{day.isoformat()}">{day:%B} {day.day}, {day.year}</time></p>\n'
 
 
 def page(meta: dict, markdown: str, pages: list[dict]) -> str:
